@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luciano Paiva - Portfólio de Otimização de Processos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Contador de Visitas -->
+    <div class="visit-counter">
+        <div class="counter-content">
+            <i class="fas fa-eye"></i>
+            <span id="visitCount">0</span>
+            <span class="counter-label">visualizações</span>
+        </div>
+    </div>
+
+    <!-- Botões Flutuantes -->
+    <div class="floating-buttons">
+        <a href="https://linkedin.com/in/luciano-paiva-b0b01a19b" target="_blank" class="floating-btn linkedin-btn" title="Seguir no LinkedIn">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        <button class="floating-btn share-btn" onclick="sharePortfolio()" title="Compartilhar Portfólio">
+            <i class="fas fa-share-alt"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <h1>Luciano Paiva</h1>
+                <p>Especialista em Otimização de Processos</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#case" class="nav-link">Case de Sucesso</a></li>
+                <li><a href="#resultados" class="nav-link">Resultados</a></li>
+                <li><a href="#contato" class="nav-link">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Transformando Desafios em Resultados</h1>
+                <p class="hero-subtitle">Especialista em otimização de processos e análise de dados, com foco em transformar operações complexas em soluções eficientes e escaláveis.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">+5</span>
+                        <span class="stat-label">Anos de Experiência</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">85%</span>
+                        <span class="stat-label">Redução de Custos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24h</span>
+                        <span class="stat-label">Tempo de Resposta</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Section -->
+    <section id="case" class="case-section">
+        <div class="container">
+            <h2 class="section-title">Case: Otimização de Almoxarifado</h2>
+            <p class="section-subtitle">Como transformamos um sistema caótico em uma operação eficiente usando Excel e BI</p>
+
+            <!-- Seção 1: Contexto -->
+            <div class="case-card context-card">
+                <div class="card-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="card-content">
+                    <h3>O Desafio</h3>
+                    <p>O almoxarifado operava com controle manual, resultando em:</p>
+                    <ul>
+                        <li>Rupturas frequentes de estoque</li>
+                        <li>Excesso de materiais obsoletos</li>
+                        <li>Divergências constantes nas contagens</li>
+                        <li>Tempo excessivo para localização de itens</li>
+                    </ul>
+                </div>
+                <div class="card-visual">
+                    <div class="chaos-visualization">
+                        <div class="chaos-item"></div>
+                        <div class="chaos-item"></div>
+                        <div class="chaos-item"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção 2: Diagnóstico -->
+            <div class="case-card diagnosis-card">
+                <div class="card-icon">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+                <div class="card-content">
+                    <h3>O Diagnóstico</h3>
+                    <p>Identificamos que o problema central era:</p>
+                    <div class="diagnosis-highlight">
+                        <strong>Falta de estruturação lógica dos dados</strong>
+                    </div>
+                    <p>Sem uma classificação adequada e ausência de análise de Curva ABC, o estoque se tornava um "mar de informações" sem priorização.</p>
+                </div>
+                <div class="card-visual">
+                    <div class="abc-curve">
+                        <canvas id="abcChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção 3: Solução -->
+            <div class="case-card solution-card">
+                <div class="card-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <div class="card-content">
+                    <h3>A Solução Implementada</h3>
+                    <p>Arquitetura em 3 camadas com lógica de métricas avançadas:</p>
+                    
+                    <div class="solution-layers">
+                        <div class="layer">
+                            <h4>1. Cadastro</h4>
+                            <p>Classificação ABC, famílias de produtos e parâmetros de giro</p>
+                        </div>
+                        <div class="layer">
+                            <h4>2. Movimentações</h4>
+                            <p>Controle de entradas, saídas e ajustes com validação automática</p>
+                        </div>
+                        <div class="layer">
+                            <h4>3. Parâmetros</h4>
+                            <p>Métricas de saldo, cobertura de estoque e giro</p>
+                        </div>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <i class="fas fa-layer-group"></i>
+                            <span>Saldo</span>
+                        </div>
+                        <div class="metric-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Cobertura</span>
+                        </div>
+                        <div class="metric-item">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Giro</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção 4: Resultados -->
+            <div id="resultados" class="results-section">
+                <h2 class="section-title">Resultados Alcançados</h2>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Redução de Divergências</h3>
+                        <div class="chart-container">
+                            <canvas id="divergenciasChart"></canvas>
+                        </div>
+                        <p class="result-description">Redução de 95% nas divergências de inventário</p>
+                    </div>
+                    
+                    <div class="result-card">
+                        <h3>Antecipação de Compras</h3>
+                        <div class="chart-container">
+                            <canvas id="comprasChart"></canvas>
+                        </div>
+                        <p class="result-description">Antecipação de 60 dias nas compras críticas</p>
+                    </div>
+                    
+                    <div class="result-card">
+                        <h3>Distribuição de Investimento</h3>
+                        <div class="chart-container">
+                            <canvas id="investimentoChart"></canvas>
+                        </div>
+                        <p class="result-description">Otimização da distribuição de capital em estoque</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Luciano Paiva</h3>
+                    <p>Especialista em Otimização de Processos</p>
+                    <p>Transformando dados em decisões estratégicas</p>
+                </div>
+                
+                <div class="footer-contacts">
+                    <h4>Contatos</h4>
+                    <div class="contact-links">
+                        <a href="https://linkedin.com/in/luciano-paiva-b0b01a19b" target="_blank" class="contact-link">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/lucianoadm" target="_blank" class="contact-link">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://wa.me" target="_blank" class="contact-link">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="mailto:lucianopaivaadm@gmail.com" class="contact-link">
+                            <i class="fas fa-envelope"></i>
+                            <span>E-mail</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Luciano Paiva. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
